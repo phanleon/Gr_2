@@ -24,7 +24,7 @@
 
 > 🌟 **If you find this project valuable, please give it a Star ⭐ in the top right corner to support open-source development!** 🌟
 
-`🛡️` ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ `🛡️`
+<img src="docs/images/divider_animated.svg" width="100%" />
 
 </div>
 
@@ -33,13 +33,14 @@
 - [🌟 Overview](#-overview)
 - [🎬 Video Demo & Operational Mechanics](#-video-demo--operational-mechanics)
 - [✨ Key Features](#-key-features)
-- [🔄 Security Architecture](#-security-architecture)
+- [🔄 Security Architecture & Live Packet Flow](#-security-architecture--live-packet-flow)
+- [🛡️ Zero-Trust Envelope Encryption Pipeline](#️-how-zero-trust-envelope-encryption--deep-packet-inspection-operates)
 - [🚀 Quick Start Guide](#-quick-start-guide)
 - [🔐 Default Credentials](#-default-credentials)
 - [📂 Project Structure](#-project-structure)
 - [🤖 Local AI Copilot Integration](#-local-ai-copilot-integration)
 
----
+<img src="docs/images/divider_animated.svg" width="100%" />
 
 ## 🌟 Overview
 
@@ -50,7 +51,7 @@
 2. **Proactive Command Firewall:** Inspects incoming shell streams in real-time, instantly blocking destructive commands (`rm -rf`, `format`, `Remove-Item -Force`, `reg delete`) before execution on client workstations.
 3. **Native Desktop Remote Control:** Ultra-low-latency WebRTC desktop streaming coupled with native Win32 `user32.dll` input injection via high-performance FFI (`koffi`), featuring an emergency **`F12`** panic cutoff switch.
 
----
+<img src="docs/images/divider_animated.svg" width="100%" />
 
 ## 🎬 Video Demo & Operational Mechanics
 
@@ -94,36 +95,55 @@ Watch the visual demonstration explaining **How Cross-Network Internet & LAN Rou
 | 📦 | **10MB Chunked File Transfer** | Automatic file chunking into 10MB fragments to comply with free tunnel payload thresholds, reassembled at the destination with SHA-256 cryptographic verification. |
 | 🤖 | **On-Premise AI Copilot (Ollama)** | Native local LLM connectivity for automated meeting recaps, project task generation, and natural language command synthesis (`#ai <prompt>` translated to valid PowerShell/Bash). |
 
----
+<img src="docs/images/divider_animated.svg" width="100%" />
 
-## 🔄 Security Architecture
+## 🔄 Security Architecture & Live Packet Flow
 
-The operational data flow across the Zero-Trust system is visualized dynamically below, illustrating live discovery polling, bidirectional encrypted tunnels, real-time WebRTC streaming, and active heuristic firewall interception:
+The operational data flow across the Zero-Trust system is visualized dynamically below. Each **moving encrypted envelope (`✉️`)** travels along a dedicated, non-overlapping security lane illustrating live endpoint discovery, bidirectional TLS 1.3 tunnels, real-time WebRTC media streaming, signed Win32 input injection, and pre-kernel command firewall interception:
 
 <div align="center">
 
-<img src="docs/images/architecture_animated.svg" alt="Animated Security Architecture Diagram" width="100%" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); max-width: 950px;" />
+<img src="docs/images/architecture_animated.svg" alt="Animated Zero-Trust Packet & Security Architecture Diagram" width="100%" style="border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.45); max-width: 1050px;" />
 
 </div>
 
 <br/>
 
-#### ⚡ Real-Time Operational Flows:
-* 🟡 **Dynamic Discovery Sync (Gold):** Automatic 5-second polling between `Server_Admin` and the Cloudflare Tunnel, synchronizing dynamic public endpoints through the GitHub Gist Registry.
-* 🔵 **Zero-Trust Encrypted Tunnel (Cyan):** High-speed bidirectional WebSocket & WebRTC communication bypassing corporate firewalls and carrier-grade NATs.
-* 🟢 **UltraViewer Desktop Stream (Emerald):** Continuous low-latency video frames captured directly from the desktop display pipeline and rendered on the admin dashboard.
-* 🟣 **Win32 Input Injection (Magenta):** Kernel-level mouse and keyboard event transmission via `koffi` (`user32.dll`) with the emergency **`[ F12 ]`** hardware kill-switch.
-* ⚡ **Shell Execution Pipe (Violet):** Isolated pseudo-terminal (PTY) shell commands transmitted directly into the inspection firewall.
-* 🚨 **Active Heuristic Intercept (Flashing Red):** Immediate detection and blocking of destructive commands (`del /s`, `rm -rf`, `format`) with real-time `CRITICAL` alert broadcasting.
+### 🛡️ How Zero-Trust Envelope Encryption & Deep Packet Inspection Operates
+
+Every action—whether a chat message, file chunk, mouse movement, or remote SSH command—is encapsulated inside a **Cryptographic Envelope (`✉️🔒`)** and must pass through a 4-stage inspection pipeline before interacting with the operating system:
+
+<div align="center">
+
+<img src="docs/images/security_pipeline_animated.svg" alt="Zero-Trust Envelope Encryption & Deep Packet Inspection Pipeline" width="100%" style="border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.4); max-width: 1050px;" />
+
+</div>
+
+<br/>
+
+#### ✉️ Dedicated Animated Envelope Lanes & Protection Mechanics:
+
+| Lane | Animated Envelope | Route & Direction | How Security Operates |
+|:---:|:---|:---|:---|
+| **Lane 0** | 🟡 **Endpoint Sync Envelope** | `Server_Admin` ➔ `Cloudflare Tunnel` ➔ `Gist Registry` ➔ `Client_Workspace` | Eliminates static public IPs and open router ports. The Server spawns an outbound reverse tunnel and publishes the active endpoint to the Gist Registry; a 5-second watchdog on the Client auto-heals connections across Wi-Fi/4G changes. |
+| **Lane 1** | 🔵 **Encrypted WSS Envelope (`✉️🔒`)** | `Client_Workspace` ⇄ `3-Tier RBAC & Dual-Lock Guard` | Wrapped in **TLS 1.3 / AES-256-GCM**. Enforces **Dual-Lock Verification**: a client cannot enter any departmental workspace without both the cryptographic Room Password hash and explicit live approval from the Room Owner or Root Admin. |
+| **Lane 2** | 🟢 **WebRTC Video Envelope (`✉️▶`)** | `Desktop Capturer` ➔ `Server_Admin Stream Hub` | Streams 60FPS desktop frames over an encrypted WebRTC media track (with automatic WebSocket JPEG fallback). The employee retains hardware sovereignty via the **`[ F12 ]`** emergency panic kill-switch. |
+| **Lane 3** | 🟣 **Signed Win32 Input Envelope (`✉️🖱️`)** | `Server_Admin` ➔ `Win32 FFI Input Bridge (koffi)` | Mouse coordinates and keyboard scan codes are signed with the active session token before being injected into `user32.dll` on the client workstation, preventing unauthorized background input spoofing. |
+| **Lane 4** | ⚡ **Audited Shell Command Envelope (`✉️>_`)** | `Local PTY Shell Bridge` ➔ `Dangerous Cmd Firewall` | Remote shell commands run over a sandboxed Node-PTY bridge (**Port 22 remains 100% closed**). Every command envelope is intercepted by the heuristic firewall before touching PowerShell or Bash. |
+| **Outcome A** | 🚨 **Blocked Threat Envelope (`✉️✖`)** | `Dangerous Cmd Firewall` ➔ `Server_Admin Alert Hub` | Destructive payloads (`rm -rf`, `format`, `del /f /s /q`, `Remove-Item C:\`, `reg delete`) are **dropped prior to kernel execution**, triggering an instant flashing `CRITICAL` alarm on the Admin Dashboard. |
+| **Outcome B** | ✅ **Verified Audit Log (`💾 ➔ 🤖`)** | `Dangerous Cmd Firewall` ➔ `SQLite WAL DB` ➔ `Ollama AI` | Approved commands are committed to an immutable SQLite Write-Ahead Log (WAL) with SHA-256 integrity and continuously scanned by the on-premise **Ollama AI Guard** for behavioral anomalies. |
+
+<br/>
 
 <details>
-<summary><b>📐 Click to expand static Mermaid architecture definition</b></summary>
+<summary><b>📐 Click to expand static Mermaid architecture specification</b></summary>
 
 ```mermaid
 flowchart TD
     subgraph ClientZone ["🏢 Employee Workstation (Client Edition)"]
         ClientApp["💻 Client_Workspace.exe"]
         ScreenCap["📹 Desktop Capturer & Screen Stream"]
+        Win32Bridge["🖱️ Win32 FFI Input Bridge"]
         LocalPty["⚡ Local PTY Shell Bridge"]
     end
 
@@ -140,26 +160,25 @@ flowchart TD
         OllamaAI["🤖 Local AI Ollama Guard"]
     end
 
-    ClientApp -->|"1. Fetch active endpoint"| GistRegistry
-    ServerApp -->|"2. Spawn Tunnel & publish endpoint"| CFTunnel
-    CFTunnel -->|"Auto-sync public URL"| GistRegistry
-    ClientApp <-->|"Encrypted WSS/WebRTC connection"| ServerApp
+    ServerApp -->|"1. Spawn Tunnel & publish URL"| CFTunnel
+    CFTunnel -->|"Auto-sync endpoint"| GistRegistry
+    GistRegistry -->|"2. Client reads active URL"| ClientApp
+    ClientApp <-->|"Lane 1: TLS 1.3 WSS + Dual-Lock"| AuthRBAC
 
-    ClientApp -.->|"Desktop stream"| ScreenCap
-    ScreenCap -->|"WebRTC Video Track"| ServerApp
-    ServerApp -->|"Koffi Win32 Mouse/Key Injection"| ClientApp
+    ScreenCap -->|"Lane 2: WebRTC Video Envelope"| ServerApp
+    ServerApp -->|"Lane 3: Signed Win32 FFI Input"| Win32Bridge
 
-    LocalPty <-->|"Shell execution pipe"| CmdFirewall
-    CmdFirewall -->|"Safe commands"| AuditDB
-    CmdFirewall -->|"Destructive commands: BLOCK & ALERT"| ServerApp
-    AuditDB -.->|"Anomaly pattern inspection"| OllamaAI
+    LocalPty -->|"Lane 4: Audited Shell Command"| CmdFirewall
+    CmdFirewall -->|"Safe Payload: Log & Execute"| AuditDB
+    CmdFirewall -->|"Malicious Payload: DROP & CRITICAL ALERT"| ServerApp
+    AuditDB -.->|"Continuous Anomaly Scan"| OllamaAI
 
     classDef blue fill:#DCEEFF,stroke:#85BAFF,color:#285C91,stroke-width:2px;
     classDef mint fill:#D9FBE8,stroke:#7ED9AC,color:#236B49,stroke-width:2px;
     classDef pink fill:#FFE0EF,stroke:#FF80B5,color:#8A3159,stroke-width:2px;
     classDef yellow fill:#FFF5CC,stroke:#F3CE65,color:#85631B,stroke-width:2px;
 
-    class ClientApp,ScreenCap,LocalPty mint;
+    class ClientApp,ScreenCap,Win32Bridge,LocalPty mint;
     class CFTunnel,GistRegistry yellow;
     class ServerApp,AuthRBAC,AuditDB blue;
     class CmdFirewall,OllamaAI pink;
@@ -167,7 +186,7 @@ flowchart TD
 
 </details>
 
----
+<img src="docs/images/divider_animated.svg" width="100%" />
 
 ## 🚀 Quick Start Guide
 
