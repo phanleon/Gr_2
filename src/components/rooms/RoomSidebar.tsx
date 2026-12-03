@@ -24,8 +24,8 @@ import { useAuth } from '../../context/AuthContext';
 interface RoomSidebarProps {
   currentRoom: any | null;
   onSelectRoom: (room: any, userState?: any) => void;
-  currentView: 'feed' | 'calendar' | 'approvals' | 'tasks' | 'attendance' | 'vault' | 'analytics' | 'whiteboard' | 'assets' | 'wiki' | 'backup' | 'admin' | 'audit' | 'video';
-  onViewChange: (view: 'feed' | 'calendar' | 'approvals' | 'tasks' | 'attendance' | 'vault' | 'analytics' | 'whiteboard' | 'assets' | 'wiki' | 'backup' | 'admin' | 'audit' | 'video') => void;
+  currentView: 'feed' | 'calendar' | 'approvals' | 'tasks' | 'attendance' | 'vault' | 'secrets' | 'analytics' | 'whiteboard' | 'assets' | 'wiki' | 'backup' | 'admin' | 'audit' | 'firewall' | 'sessions' | 'video';
+  onViewChange: (view: 'feed' | 'calendar' | 'approvals' | 'tasks' | 'attendance' | 'vault' | 'secrets' | 'analytics' | 'whiteboard' | 'assets' | 'wiki' | 'backup' | 'admin' | 'audit' | 'firewall' | 'sessions' | 'video') => void;
   onOpenSsh: () => void;
   onOpenUltraViewer: () => void;
   onOpenDrive: () => void;
@@ -414,6 +414,18 @@ export const RoomSidebar: React.FC<RoomSidebarProps> = ({
         </button>
 
         <button
+          onClick={() => onViewChange('secrets')}
+          className={`w-full px-2.5 py-2 rounded-xl text-xs font-medium flex items-center space-x-2.5 transition ${
+            currentView === 'secrets'
+              ? 'bg-amber-600/30 text-amber-300 font-bold border border-amber-500/30'
+              : 'text-slate-300 hover:text-amber-300 hover:bg-slate-800'
+          }`}
+        >
+          <span className="text-base">🔥</span>
+          <span>Secret Drop (Tự Hủy)</span>
+        </button>
+
+        <button
           onClick={() => onViewChange('analytics')}
           className={`w-full px-2.5 py-2 rounded-xl text-xs font-medium flex items-center space-x-2.5 transition ${
             currentView === 'analytics'
@@ -511,6 +523,30 @@ export const RoomSidebar: React.FC<RoomSidebarProps> = ({
             >
               <span className="text-base">📊</span>
               <span>Giám Sát An Ninh AI</span>
+            </button>
+
+            <button
+              onClick={() => onViewChange('firewall')}
+              className={`w-full px-2.5 py-2 rounded-xl text-xs font-medium flex items-center space-x-2.5 transition ${
+                currentView === 'firewall'
+                  ? 'bg-rose-600/30 text-rose-300 font-bold border border-rose-500/30'
+                  : 'text-slate-300 hover:text-rose-300 hover:bg-slate-800'
+              }`}
+            >
+              <span className="text-base">🛑</span>
+              <span>Tường Lửa Lệnh SSH</span>
+            </button>
+
+            <button
+              onClick={() => onViewChange('sessions')}
+              className={`w-full px-2.5 py-2 rounded-xl text-xs font-medium flex items-center space-x-2.5 transition ${
+                currentView === 'sessions'
+                  ? 'bg-cyan-600/30 text-cyan-300 font-bold border border-cyan-500/30'
+                  : 'text-slate-300 hover:text-cyan-300 hover:bg-slate-800'
+              }`}
+            >
+              <span className="text-base">📡</span>
+              <span>Phiên & Cách Ly IP</span>
             </button>
 
             <button

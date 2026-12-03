@@ -90,7 +90,9 @@ Watch the visual demonstration explaining **How Cross-Network Internet & LAN Rou
 | 🌐 | **Zero-Config Discovery ($0)** | Outbound Cloudflare Quick Tunnels (`*.trycloudflare.com`) synchronized with GitHub Gist discovery registry. Dynamic reconnection and self-healing within 5 seconds upon IP/Wi-Fi transitions. |
 | 🖥️ | **UltraViewer-Style Desktop** | Real-time WebRTC desktop screen sharing with JPEG fallback over WebSocket. Sub-millisecond mouse and keyboard event injection powered by `koffi` (`user32.dll`). Emergency kill-switch on **`F12`**. |
 | 🛡️ | **Zero-Trust WebTerminal & SSH** | Integrated `xterm.js` terminal allowing authorized administrators to execute remote shell diagnostics **without exposing Port 22**. Every keystroke is logged directly into the Server audit store. |
-| 🛑 | **Dangerous Command Firewall** | Real-time heuristic parsing that neutralizes destructive patterns (`del /f /s /q`, `Remove-Item C:\`, `reg delete`, `mkfs`) and broadcasts immediate `CRITICAL` alarms to the Server dashboard. |
+| 🛑 | **Dynamic Command Firewall Engine** | Real-time customizable RegExp & AST policy engine neutralizing destructive patterns (`rm -rf`, `format`, `mimikatz`, `powershell -enc`) with a built-in **Live Sandbox Tester** and instant `CRITICAL` dashboard alerts. |
+| 📡 | **Zero-Trust Session & IP Quarantine** | Live workstation telemetry tracking active user sockets, trust scores, **1-click Force Session Kill**, and instant **IP Allowlist/Blocklist Quarantine** rules. |
+| 🔥 | **Burn-After-Reading Secret Drop** | End-to-end **AES-256-GCM** encrypted ephemeral secret sharing with configurable max views, TTL auto-expiration, and optional secondary PIN passphrase protection. |
 | 🏢 | **Department Room Isolation** | Role-Based Access Control (RBAC) departmental hubs (IT, Finance, Marketing, Operations). Strictly segregated feeds, vaults, and task workflows accessible only to authenticated personnel. |
 | 📦 | **10MB Chunked File Transfer** | Automatic file chunking into 10MB fragments to comply with free tunnel payload thresholds, reassembled at the destination with SHA-256 cryptographic verification. |
 | 🤖 | **On-Premise AI Copilot (Ollama)** | Native local LLM connectivity for automated meeting recaps, project task generation, and natural language command synthesis (`#ai <prompt>` translated to valid PowerShell/Bash). |
@@ -262,6 +264,7 @@ Gr_2/
 ├── dist-release/                      # Packaged standalone distribution binaries
 │   └── SecureWorkspace_Portable.exe   # Portable 1-Click executable
 ├── docs/                              # Project documentation & media assets
+│   ├── images/                        # Animated SVG security architecture & pipelines
 │   └── videos/                        # Architecture explainer videos & animations
 │       ├── Cach_InternetLAN_Van_Hanh_Duong_Ham_SSH.mp4
 │       └── demo.gif
@@ -269,12 +272,12 @@ Gr_2/
 │   ├── main.ts                        # Main process entry (Server/Client mode selector)
 │   └── services/                      # Watchdog, Win32 input injection, SSH PTY
 ├── server/                            # Backend source code in TypeScript
-│   ├── controllers/                   # Room management, user auth, vault storage
+│   ├── controllers/                   # Rooms, auth, firewall policy, sessions, secret drops
 │   ├── db/                            # SQLite schema definitions & database DAO
 │   ├── middleware/                    # JWT authentication & audit interceptors
-│   └── sockets/                       # WebRTC signaling, chat, and SSH terminal sockets
+│   └── sockets/                       # WebRTC signaling, chat, IP guard & SSH sockets
 ├── src/                               # React 18 frontend source code
-│   ├── components/                    # Dashboard, Lobby, Vault, Whiteboard, Feeds
+│   ├── components/                    # Dashboard, Lobby, Vault, SecretDrop, Security Ops
 │   ├── context/                       # Socket & Authentication state management
 │   └── main.tsx                       # React application mountpoint
 ├── INSTALL_AND_RUN.bat                # 1-Click setup and launcher for Windows

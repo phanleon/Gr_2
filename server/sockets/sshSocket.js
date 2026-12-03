@@ -5,8 +5,9 @@ exports.registerSshSocket = registerSshSocket;
 const database_1 = require("../db/database");
 const auditLogger_1 = require("../middleware/auditLogger");
 const chatSocket_1 = require("./chatSocket");
+const firewallController_1 = require("../controllers/firewallController");
 const activeSshSessions = new Map();
-// Regex firewall pattern for dangerous commands
+// Regex firewall pattern baseline (augmented dynamically by SQLite firewall_rules)
 exports.DANGEROUS_COMMAND_REGEX = /(rm\s+-rf|format\s+[a-z]:|del\s+\/[fsq]|Remove-Item.*-Force|reg\s+delete|mkfs|dd\s+if=)/i;
 function registerSshSocket(io) {
     io.on('connection', (socket) => {
@@ -115,23 +116,39 @@ function registerSshSocket(io) {
                     const command = session.commandBuffer.trim();
                     session.commandBuffer = '';
                     if (command.length > 0) {
-                        // Check Dangerous Command Firewall
-                        const isDangerous = exports.DANGEROUS_COMMAND_REGEX.test(command);
-                        if (isDangerous) {
+                        // Evaluate against Dynamic Command Firewall Policy Engine
+                        const evalResult = (0, firewallController_1.evaluateCommandAgainstFirewall)(command);
+                        if (evalResult.blocked) {
+                            const severity = evalResult.severity || 'CRITICAL';
+                            if (evalResult.ruleId && evalResult.ruleId !== 'fw_baseline_fallback') {
+                                try {
+                                    (0, database_1.incrementFirewallHit)(evalResult.ruleId);
+                                }
+                                catch (_a) { }
+                            }
                             // BLOCK EXECUTION
                             (0, database_1.addSshCommandLog)(sessionId, session.operatorId, session.targetClientId, session.roomId, command, 1, // was_blocked = true
-                            'CRITICAL');
-                            (0, auditLogger_1.logActivity)(user, 'SSH_COMMAND_FIREWALL_BLOCK', { sessionId, command, blocked: true }, socket.handshake.address, 'CRITICAL');
+                            severity);
+                            (0, auditLogger_1.logActivity)(user, 'SSH_COMMAND_FIREWALL_BLOCK', {
+                                sessionId,
+                                command,
+                                blocked: true,
+                                ruleId: evalResult.ruleId,
+                                ruleName: evalResult.ruleName,
+                                category: evalResult.category,
+                            }, socket.handshake.address, severity);
                             // Broadcast High-Risk Alert to Server Dashboard
                             io.emit('ssh:critical_alert', {
                                 sessionId,
                                 operatorName: user.full_name,
                                 targetClientId: session.targetClientId,
                                 command,
+                                ruleName: evalResult.ruleName || 'Zero-Trust Command Guard',
+                                severity,
                                 timestamp: new Date().toISOString(),
                             });
                             // Send warning directly back to Operator's xterm display
-                            const alertMsg = `\r\n\x1b[31;1m[SECURITY FIREWALL BLOCKED]\x1b[0m Câu lệnh bị cấm vì nguy hiểm cao: "${command}"\r\n\x1b[33mPhiên làm việc đã bị ghi nhận vào Nhật ký Bảo mật Vi phạm!\x1b[0m\r\n$ `;
+                            const alertMsg = `\r\n\x1b[31;1m[SECURITY FIREWALL BLOCKED - ${severity}]\x1b[0m Policy "${evalResult.ruleName}" triggered on: "${command}"\r\n\x1b[33mPhiên làm việc đã bị ghi nhận vào Nhật ký Bảo mật Vi phạm!\x1b[0m\r\n$ `;
                             socket.emit('ssh:terminal_data', { sessionId, data: alertMsg });
                             return; // Do NOT forward to target shell
                         }

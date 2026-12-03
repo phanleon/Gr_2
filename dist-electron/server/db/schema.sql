@@ -234,3 +234,57 @@ CREATE TABLE IF NOT EXISTS wiki_articles (
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 20. Dynamic Command Firewall Rules
+CREATE TABLE IF NOT EXISTS firewall_rules (
+    id TEXT PRIMARY KEY,
+    rule_name TEXT NOT NULL,
+    pattern TEXT NOT NULL,
+    category TEXT DEFAULT 'SYSTEM_DESTRUCTION',
+    severity TEXT DEFAULT 'CRITICAL' CHECK (severity IN ('MEDIUM', 'HIGH', 'CRITICAL')),
+    description TEXT,
+    is_enabled INTEGER DEFAULT 1,
+    hit_count INTEGER DEFAULT 0,
+    created_by TEXT REFERENCES users(id),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 21. Active Device Sessions (Zero-Trust Session Telemetry)
+CREATE TABLE IF NOT EXISTS device_sessions (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    device_name TEXT NOT NULL,
+    os_platform TEXT DEFAULT 'Windows',
+    ip_address TEXT,
+    trust_score INTEGER DEFAULT 100,
+    is_revoked INTEGER DEFAULT 0,
+    last_seen_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 22. IP Quarantine & Access Control Rules
+CREATE TABLE IF NOT EXISTS ip_access_rules (
+    id TEXT PRIMARY KEY,
+    ip_or_cidr TEXT UNIQUE NOT NULL,
+    action TEXT NOT NULL CHECK (action IN ('ALLOW', 'BLOCK')),
+    reason TEXT,
+    created_by TEXT REFERENCES users(id),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 23. Ephemeral Encrypted Secret Drops (Burn-After-Reading)
+CREATE TABLE IF NOT EXISTS ephemeral_secrets (
+    id TEXT PRIMARY KEY,
+    creator_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    room_id TEXT REFERENCES rooms(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    encrypted_payload TEXT NOT NULL,
+    iv_hex TEXT NOT NULL,
+    auth_tag_hex TEXT NOT NULL,
+    pin_hash TEXT,
+    max_views INTEGER DEFAULT 1,
+    current_views INTEGER DEFAULT 0,
+    expires_at DATETIME NOT NULL,
+    is_burned INTEGER DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

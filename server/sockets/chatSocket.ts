@@ -1,7 +1,7 @@
 import { Server, Socket } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import { JWT_SECRET } from '../middleware/authMiddleware';
-import { db, getUserById, getRoomById, getUserRoomPermission, getMessages } from '../db/database';
+import { db, getUserById, getRoomById, getUserRoomPermission, getMessages, isIpBlocked, upsertDeviceSession } from '../db/database';
 import { logActivity } from '../middleware/auditLogger';
 
 // Map of userId -> Set of active socket instances
@@ -22,8 +22,13 @@ export function getIo(): Server | null {
 
 export function registerChatSocket(io: Server) {
   chatIoInstance = io;
-  // Socket.io JWT Authentication Middleware
+  // Socket.io JWT Authentication & IP Quarantine Middleware
   io.use((socket, next) => {
+    const clientIp = (socket.handshake.address || '127.0.0.1').replace('::ffff:', '');
+    if (isIpBlocked(clientIp)) {
+      return next(new Error('Access denied: Endpoint IP is quarantined by Zero-Trust Policy'));
+    }
+
     const token = socket.handshake.auth?.token || socket.handshake.query?.token;
     if (!token) {
       return next(new Error('Authentication token required'));
@@ -36,6 +41,7 @@ export function registerChatSocket(io: Server) {
         return next(new Error('User inactive or invalid'));
       }
       (socket as any).user = user;
+      (socket as any).clientIp = clientIp;
       next();
     } catch (err) {
       next(new Error('Invalid token'));
@@ -45,6 +51,19 @@ export function registerChatSocket(io: Server) {
   io.on('connection', (socket: Socket) => {
     const user = (socket as any).user;
     if (!user) return socket.disconnect();
+
+    // Record/refresh Zero-Trust device telemetry session
+    try {
+      const ua = String(socket.handshake.headers['user-agent'] || 'Desktop Client');
+      const osPlatform = ua.includes('Windows') ? 'Windows' : ua.includes('Linux') ? 'Linux' : ua.includes('Mac') ? 'macOS' : 'Desktop';
+      upsertDeviceSession({
+        id: `sess_${user.id}_${osPlatform.toLowerCase()}`,
+        userId: user.id,
+        deviceName: `${user.username}@${osPlatform}`,
+        osPlatform,
+        ipAddress: (socket as any).clientIp || '127.0.0.1',
+      });
+    } catch (e) {}
 
     // Register active user socket
     if (!connectedUserSockets.has(user.id)) {

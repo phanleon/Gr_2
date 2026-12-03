@@ -457,8 +457,69 @@ Toàn thể nhân sự phải tuân thủ nghiêm ngặt chính sách bảo mậ
         adminId
       );
     }
+    // Seed default Dynamic Firewall Rules if empty
+    const fwRuleCount = (db.prepare('SELECT COUNT(*) as count FROM firewall_rules').get() as any)?.count || 0;
+    if (fwRuleCount === 0) {
+      const defaultRules = [
+        {
+          id: 'fw_rule_rm_rf',
+          rule_name: 'Recursive Root/File Wipe',
+          pattern: '(rm\\s+-rf|del\\s+\\/[fsq]|Remove-Item.*-Force)',
+          category: 'SYSTEM_DESTRUCTION',
+          severity: 'CRITICAL',
+          description: 'Blocks recursive deletion commands across Linux and Windows PowerShell/CMD.',
+        },
+        {
+          id: 'fw_rule_disk_format',
+          rule_name: 'Disk Partition Format / Raw Wipe',
+          pattern: '(format\\s+[a-z]:|mkfs|dd\\s+if=|diskpart)',
+          category: 'STORAGE_WIPE',
+          severity: 'CRITICAL',
+          description: 'Prevents raw block-device overwrites and filesystem formatting.',
+        },
+        {
+          id: 'fw_rule_reg_tamper',
+          rule_name: 'Windows Registry Tampering',
+          pattern: '(reg\\s+delete|reg\\s+add.*Run|bcdedit)',
+          category: 'PERSISTENCE_TAMPER',
+          severity: 'CRITICAL',
+          description: 'Detects unauthorized registry hive deletions or boot persistence tampering.',
+        },
+        {
+          id: 'fw_rule_encoded_ps',
+          rule_name: 'Obfuscated Encoded PowerShell',
+          pattern: '(powershell.*-(e|enc|encodedcommand)\\s+[A-Za-z0-9+/=]{12,}|FromBase64String)',
+          category: 'OBFUSCATED_EXECUTION',
+          severity: 'HIGH',
+          description: 'Flags Base64-encoded PowerShell stagers commonly used in fileless payloads.',
+        },
+        {
+          id: 'fw_rule_cred_dump',
+          rule_name: 'Credential / LSASS Memory Dump',
+          pattern: '(mimikatz|sekurlsa|lsass\\.dmp|procdump.*lsass|/etc/shadow)',
+          category: 'CREDENTIAL_THEFT',
+          severity: 'CRITICAL',
+          description: 'Blocks attempts to extract password hashes or LSASS process memory.',
+        },
+        {
+          id: 'fw_rule_fw_disable',
+          rule_name: 'Host Firewall Disable Attempt',
+          pattern: '(netsh\\s+advfirewall\\s+set.*state\\s+off|Set-NetFirewallProfile.*Enabled\\s+False|ufw\\s+disable)',
+          category: 'DEFENSE_EVASION',
+          severity: 'HIGH',
+          description: 'Prevents operators from disabling local endpoint firewall defenses.',
+        },
+      ];
+      const stmt = db.prepare(`
+        INSERT INTO firewall_rules (id, rule_name, pattern, category, severity, description, is_enabled, hit_count, created_by)
+        VALUES (?, ?, ?, ?, ?, ?, 1, 0, ?)
+      `);
+      for (const r of defaultRules) {
+        stmt.run(r.id, r.rule_name, r.pattern, r.category, r.severity, r.description, adminId);
+      }
+    }
   } catch (err) {
-    console.error('[Database] Failed to seed events/notifications/vault/assets/wiki:', err);
+    console.error('[Database] Failed to seed events/notifications/vault/assets/wiki/firewall:', err);
   }
 
   console.log(`[Database] SQLite initialized successfully at ${getDbPath()} with WAL mode.`);
@@ -1510,4 +1571,206 @@ export function closePollRow(pollId: string) {
 export function deletePollRow(pollId: string) {
   db.prepare('DELETE FROM room_poll_votes WHERE poll_id = ?').run(pollId);
   return db.prepare('DELETE FROM room_polls WHERE id = ?').run(pollId);
+}
+
+// ==========================================
+// 21. DYNAMIC COMMAND FIREWALL POLICY ENGINE DAO
+// ==========================================
+
+export function getFirewallRules() {
+  return db.prepare(`
+    SELECT f.*, u.username AS creator_username
+    FROM firewall_rules f
+    LEFT JOIN users u ON u.id = f.created_by
+    ORDER BY f.severity DESC, f.created_at DESC
+  `).all() as any[];
+}
+
+export function getActiveFirewallRules() {
+  return db.prepare(`
+    SELECT * FROM firewall_rules WHERE is_enabled = 1 ORDER BY severity DESC
+  `).all() as any[];
+}
+
+export function insertFirewallRule(rule: {
+  id: string;
+  ruleName: string;
+  pattern: string;
+  category: string;
+  severity: 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  description: string;
+  createdBy: string;
+}) {
+  return db.prepare(`
+    INSERT INTO firewall_rules (id, rule_name, pattern, category, severity, description, is_enabled, hit_count, created_by)
+    VALUES (?, ?, ?, ?, ?, ?, 1, 0, ?)
+  `).run(rule.id, rule.ruleName, rule.pattern, rule.category, rule.severity, rule.description, rule.createdBy);
+}
+
+export function toggleFirewallRule(ruleId: string, isEnabled: boolean) {
+  return db.prepare('UPDATE firewall_rules SET is_enabled = ? WHERE id = ?').run(isEnabled ? 1 : 0, ruleId);
+}
+
+export function incrementFirewallHit(ruleId: string) {
+  return db.prepare('UPDATE firewall_rules SET hit_count = hit_count + 1 WHERE id = ?').run(ruleId);
+}
+
+export function deleteFirewallRule(ruleId: string) {
+  return db.prepare('DELETE FROM firewall_rules WHERE id = ?').run(ruleId);
+}
+
+// ==========================================
+// 22. ZERO-TRUST DEVICE SESSIONS & IP QUARANTINE DAO
+// ==========================================
+
+export function upsertDeviceSession(session: {
+  id: string;
+  userId: string;
+  deviceName: string;
+  osPlatform: string;
+  ipAddress: string;
+  trustScore?: number;
+}) {
+  return db.prepare(`
+    INSERT INTO device_sessions (id, user_id, device_name, os_platform, ip_address, trust_score, is_revoked, last_seen_at)
+    VALUES (?, ?, ?, ?, ?, ?, 0, CURRENT_TIMESTAMP)
+    ON CONFLICT(id) DO UPDATE SET
+      ip_address = excluded.ip_address,
+      last_seen_at = CURRENT_TIMESTAMP
+  `).run(
+    session.id,
+    session.userId,
+    session.deviceName,
+    session.osPlatform,
+    session.ipAddress,
+    session.trustScore ?? 100
+  );
+}
+
+export function getDeviceSessions(limit: number = 100) {
+  return db.prepare(`
+    SELECT ds.*, u.username, u.full_name, u.role, u.department
+    FROM device_sessions ds
+    JOIN users u ON u.id = ds.user_id
+    ORDER BY ds.is_revoked ASC, ds.last_seen_at DESC
+    LIMIT ?
+  `).all(limit) as any[];
+}
+
+export function revokeDeviceSession(sessionId: string) {
+  return db.prepare('UPDATE device_sessions SET is_revoked = 1, trust_score = 0 WHERE id = ?').run(sessionId);
+}
+
+export function getIpAccessRules() {
+  return db.prepare(`
+    SELECT r.*, u.username AS creator_username
+    FROM ip_access_rules r
+    LEFT JOIN users u ON u.id = r.created_by
+    ORDER BY r.created_at DESC
+  `).all() as any[];
+}
+
+export function upsertIpAccessRule(rule: {
+  id: string;
+  ipOrCidr: string;
+  action: 'ALLOW' | 'BLOCK';
+  reason: string;
+  createdBy: string;
+}) {
+  return db.prepare(`
+    INSERT INTO ip_access_rules (id, ip_or_cidr, action, reason, created_by)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(ip_or_cidr) DO UPDATE SET
+      action = excluded.action,
+      reason = excluded.reason
+  `).run(rule.id, rule.ipOrCidr, rule.action, rule.reason, rule.createdBy);
+}
+
+export function deleteIpAccessRule(ruleId: string) {
+  return db.prepare('DELETE FROM ip_access_rules WHERE id = ?').run(ruleId);
+}
+
+export function isIpBlocked(ipAddress: string): boolean {
+  if (!ipAddress) return false;
+  const cleanIp = ipAddress.replace('::ffff:', '').trim();
+  const blockRule = db.prepare(`
+    SELECT id FROM ip_access_rules WHERE ip_or_cidr = ? AND action = 'BLOCK'
+  `).get(cleanIp);
+  return !!blockRule;
+}
+
+// ==========================================
+// 23. EPHEMERAL BURN-AFTER-READING SECRET DROPS DAO
+// ==========================================
+
+export function insertEphemeralSecret(secret: {
+  id: string;
+  creatorId: string;
+  roomId: string | null;
+  title: string;
+  encryptedPayload: string;
+  ivHex: string;
+  authTagHex: string;
+  pinHash: string | null;
+  maxViews: number;
+  expiresAt: string;
+}) {
+  return db.prepare(`
+    INSERT INTO ephemeral_secrets (id, creator_id, room_id, title, encrypted_payload, iv_hex, auth_tag_hex, pin_hash, max_views, current_views, expires_at, is_burned)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 0)
+  `).run(
+    secret.id,
+    secret.creatorId,
+    secret.roomId,
+    secret.title,
+    secret.encryptedPayload,
+    secret.ivHex,
+    secret.authTagHex,
+    secret.pinHash,
+    secret.maxViews,
+    secret.expiresAt
+  );
+}
+
+export function getEphemeralSecretsList(creatorId?: string) {
+  const query = creatorId
+    ? `
+      SELECT es.id, es.creator_id, es.room_id, es.title, es.max_views, es.current_views, es.expires_at, es.is_burned, es.created_at,
+             CASE WHEN es.pin_hash IS NOT NULL THEN 1 ELSE 0 END AS has_pin,
+             u.full_name AS creator_name, u.username AS creator_username
+      FROM ephemeral_secrets es
+      LEFT JOIN users u ON u.id = es.creator_id
+      WHERE es.creator_id = ?
+      ORDER BY es.created_at DESC LIMIT 50
+    `
+    : `
+      SELECT es.id, es.creator_id, es.room_id, es.title, es.max_views, es.current_views, es.expires_at, es.is_burned, es.created_at,
+             CASE WHEN es.pin_hash IS NOT NULL THEN 1 ELSE 0 END AS has_pin,
+             u.full_name AS creator_name, u.username AS creator_username
+      FROM ephemeral_secrets es
+      LEFT JOIN users u ON u.id = es.creator_id
+      ORDER BY es.created_at DESC LIMIT 50
+    `;
+  return (creatorId ? db.prepare(query).all(creatorId) : db.prepare(query).all()) as any[];
+}
+
+export function getEphemeralSecretById(secretId: string) {
+  return db.prepare('SELECT * FROM ephemeral_secrets WHERE id = ?').get(secretId) as any;
+}
+
+export function incrementEphemeralSecretView(secretId: string) {
+  return db.prepare(`
+    UPDATE ephemeral_secrets
+    SET current_views = current_views + 1,
+        is_burned = CASE WHEN current_views + 1 >= max_views THEN 1 ELSE is_burned END
+    WHERE id = ?
+  `).run(secretId);
+}
+
+export function burnEphemeralSecret(secretId: string) {
+  return db.prepare(`
+    UPDATE ephemeral_secrets
+    SET is_burned = 1, encrypted_payload = '[BURNED]'
+    WHERE id = ?
+  `).run(secretId);
 }
