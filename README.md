@@ -184,26 +184,6 @@ TURN_CREDENTIAL=
 
 ---
 
-## 📁 Project Structure
-
-```text
-Gr_2/
-├── src/                      # React 18 + TypeScript + Tailwind frontend
-│   ├── components/           # VideoCallGrid, UltraViewer, Office, SSH, Kanban, Calendar...
-│   ├── context/              # AuthContext, SocketContext, ThemeContext, LanguageContext
-│   ├── i18n/                 # 6-language localization (VI, EN, DE, ZH, JA, KO)
-│   └── utils/                # wssMediaRelay, audioNoiseReducer, officeExporters, mochiVoiceEngine...
-├── server/                   # Node.js + Express + Socket.IO + SQLite backend
-│   ├── controllers/          # REST API controllers (Auth, Rooms, AI, Attendance, Tasks, 2FA...)
-│   ├── sockets/              # chatSocket, signalingSocket (WebRTC + WSS Relay), sshSocket
-│   └── db/                   # SQLite schema & queries
-├── electron/                 # Electron main process, preload, Cloudflare Tunnel Watchdog
-├── android/                  # Capacitor 6 Android project (ForegroundService, MediaProjection...)
-└── docs/assets/              # Animated GIFs illustrating system architecture & workflows
-```
-
----
-
 ## 👥 Authors
 - **Vietnam Aviation Academy** — Faculty of Information Technology — **Network Programming**
 - **Group 02**: Phan Minh Nhut • Tran Minh Khoa
