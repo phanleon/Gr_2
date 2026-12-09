@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SecureWorkspace</string>
+    <string name="title_activity_main">SecureWorkspace</string>
+    <string name="package_name">com.secureworkspace.mobile</string>
+    <string name="custom_url_scheme">com.secureworkspace.mobile</string>
+    <string name="remote_accessibility_desc">Cho phép Secure Workspace nhận lệnh chạm, vuốt và điều hướng từ xa an toàn khi bạn chia sẻ phiên UltraViewer.</string>
+</resources>

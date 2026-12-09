@@ -1,0 +1,18 @@
+{
+  "name": "Secure Workspace",
+  "short_name": "SecureWork",
+  "description": "Không gian làm việc Zero-Trust bảo mật, Điểm danh Face ID AI, Họp Video & Chánh Điện 3D",
+  "start_url": "/?mode=client",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

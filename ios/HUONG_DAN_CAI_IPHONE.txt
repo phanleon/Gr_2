@@ -1,0 +1,24 @@
+====================================================================
+  HƯỚNG DẪN CÀI ĐẶT SECURE WORKSPACE CHO IPHONE (iOS)
+====================================================================
+
+CÁCH 1 — CÀI NHANH TRỰC TIẾP TRÊN MỌI IPHONE (KHUYÊN DÙNG, 5 GIÂY, KHÔNG CẦN MÁY MAC):
+  1. Mở trình duyệt Safari trên iPhone.
+  2. Truy cập đường link Máy Chủ công ty (ví dụ: https://xxx.trycloudflare.com/client
+     hoặc Tên miền cố định công ty).
+  3. Bấm nút Chia sẻ (biểu tượng hình vuông có mũi tên lên ở thanh dưới Safari).
+  4. Cuộn xuống chọn "Thêm vào MH chính" (Add to Home Screen) -> bấm "Thêm".
+  5. Biểu tượng app SecureWorkspace sẽ xuất hiện trên màn hình chính iPhone:
+     - Chạy toàn màn hình như ứng dụng iOS thật (PWA Standalone).
+     - Đầy đủ Face ID AI (Camera), Họp Video, Đàm thoại 1-1, 8 Theme, Chánh Điện 3D.
+     - Tự động cập nhật phiên bản mới OTA không bao giờ cần cài lại hay gia hạn 7 ngày!
+
+CÁCH 2 — BIÊN DỊCH FILE .IPA BẢN GỐC BẰNG XCODE (TRÊN MÁY MAC):
+  (Lưu ý: Apple chỉ cho phép biên dịch file .ipa bằng Xcode trên macOS)
+  1. Giải nén file SecureWorkspace_iOS_Xcode_Project.zip trên máy Mac.
+  2. Mở Terminal vào thư mục ios/App và chạy:
+       pod install
+  3. Mở file App.xcworkspace bằng Xcode.
+  4. Trong tab Signing & Capabilities, chọn Apple ID / Team của bạn.
+  5. Cắm iPhone hoặc chọn Product -> Archive để xuất file .ipa.
+====================================================================

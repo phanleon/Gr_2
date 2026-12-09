@@ -1,0 +1,501 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Nunito', 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: radial-gradient(circle at 20% 15%, #e0f2fe 0%, #f0f9ff 45%, #e8f5fd 75%, #f4fbff 100%);
+  background-attachment: fixed;
+  color: #0c4a6e;
+}
+
+::selection {
+  background: rgba(125, 211, 252, 0.45);
+  color: #0369a1;
+}
+
+/* Chibi Soft Pastel Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(240, 249, 255, 0.7);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(186, 230, 253, 0.8);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(240, 249, 255, 0.8);
+  transition: background-color 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 1);
+}
+
+/* Cute Chibi Animations */
+@keyframes waterGlow {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.18), 0 0 35px rgba(186, 230, 253, 0.35);
+  }
+  50% {
+    box-shadow: 0 8px 30px rgba(56, 189, 248, 0.32), 0 0 50px rgba(125, 211, 252, 0.5);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes chibiWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+.water-glow {
+  animation: waterGlow 4s ease-in-out infinite;
+}
+
+.gentle-float {
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.chibi-wiggle:hover {
+  animation: chibiWiggle 0.4s ease-in-out;
+}
+
+/* Cute Milky Pastel Chibi Glass */
+.chibi-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(186, 230, 253, 0.7);
+  box-shadow: 0 12px 35px -8px rgba(186, 230, 253, 0.5);
+}
+
+.chibi-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(224, 242, 254, 0.9);
+  box-shadow: 0 4px 18px -2px rgba(186, 230, 253, 0.3);
+}
+
+/* =====================================================================
+   MOBILE ANDROID / SOFT DARK SLATE EYE-FRIENDLY THEME & SAFE AREAS
+   ===================================================================== */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@media (max-width: 767px) {
+  body {
+    background: #0F172A;
+    color: #F1F5F9;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+}
+
+body.native-mobile {
+  background: #0F172A !important;
+  color: #F1F5F9 !important;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Smooth momentum scroll on Android WebView */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =====================================================================
+   GLOBAL MULTI-THEME ENGINE (Tu Tiên, Gundam, Avengers, DC, Thơ Mộng,
+   Đạo Phật, Noel & Custom User Themes)
+   ===================================================================== */
+@keyframes themeSnowFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(108vh) translateX(28px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.theme-snowflake {
+  animation-name: themeSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+html[data-theme]:not([data-theme="default"]) body,
+html[data-theme]:not([data-theme="default"]) body.native-mobile {
+  background: var(--theme-bg-gradient) !important;
+  background-color: var(--theme-bg) !important;
+  background-attachment: fixed !important;
+  color: var(--theme-text) !important;
+}
+
+/* Headers, Sidebars, Bottom Navigation & Main Containers */
+html[data-theme]:not([data-theme="default"]) header {
+  background: var(--theme-header) !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text) !important;
+  box-shadow: 0 2px 16px var(--theme-glow) !important;
+}
+
+html[data-theme]:not([data-theme="default"]) aside {
+  background: var(--theme-sidebar) !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"]) nav[aria-label="Mobile Navigation"] {
+  background: var(--theme-header) !important;
+  border-color: var(--theme-border) !important;
+}
+
+html[data-theme]:not([data-theme="default"]) main,
+html[data-theme]:not([data-theme="default"]) .chibi-glass,
+html[data-theme]:not([data-theme="default"]) .chibi-card {
+  background-color: var(--theme-surface) !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text) !important;
+}
+
+/* Dark Themes (Tu Tiên, Gundam, Avengers, DC, Đạo Phật, Noel & dark custom) */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white\/95,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white\/90,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white\/85,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white\/80,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white\/70,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white\/60,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-white\/50,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-slate-50,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-slate-100,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-slate-200,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-50,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-50\/90,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-50\/80,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-50\/70,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-50\/50,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-cyan-50,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-emerald-50,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-slate-900,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-slate-800 {
+  background-color: var(--theme-surface) !important;
+  background-image: none !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text) !important;
+}
+
+/* Elevated pills, badges, received chat bubbles, active cards & hero banners in Dark Themes */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-100,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-100\/90,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-100\/80,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-200,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-200\/70,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-cyan-100,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-emerald-100,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-teal-50,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-teal-100,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] [class*="from-sky-50"],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] [class*="from-sky-100"],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] [class*="from-cyan-50"],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] [class*="from-cyan-100"],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] [class*="from-teal-50"],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] [class*="from-white"] {
+  background-color: var(--theme-surface-alt) !important;
+  background-image: none !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-sky-100.border-sky-300,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .hover\:bg-sky-50:hover,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .hover\:bg-sky-100:hover {
+  background-color: color-mix(in srgb, var(--theme-accent) 20%, var(--theme-surface)) !important;
+  border-color: var(--theme-accent) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-slate-950,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .bg-\[\#f0f9ff\] {
+  background: var(--theme-bg-gradient) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-sky-950,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-sky-900,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-sky-800,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-slate-900,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-slate-800,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-slate-700,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-slate-600 {
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-sky-700,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-sky-600,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-cyan-700,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-emerald-700,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-emerald-800,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .text-slate-500 {
+  color: var(--theme-muted) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-sky-300,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-sky-200,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-sky-200\/80,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-sky-200\/70,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-sky-100,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-emerald-200,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-slate-800,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .border-slate-700 {
+  border-color: var(--theme-border) !important;
+}
+
+/* Inputs, Textareas & Selects in Dark Themes */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] input:not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] textarea,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] select {
+  background-color: var(--theme-bg) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] input::placeholder,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] textarea::placeholder {
+  color: var(--theme-muted) !important;
+  opacity: 0.65 !important;
+}
+
+/* Light Custom/Dreamy Themes (Thơ Mộng Pastel) */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .bg-\[\#f0f9ff\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .bg-slate-900,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .bg-slate-950 {
+  background: var(--theme-bg-gradient) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .bg-slate-800 {
+  background-color: var(--theme-surface) !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .text-slate-100,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .text-slate-200,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .text-sky-950,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .text-sky-900 {
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .border-sky-200,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .border-slate-700,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="light"] .border-slate-800 {
+  border-color: var(--theme-border) !important;
+}
+
+/* Themed Scrollbars */
+html[data-theme]:not([data-theme="default"]) ::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+html[data-theme]:not([data-theme="default"]) ::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-color: var(--theme-bg);
+}
+
+/* Animated Hanging Ornaments, Rotating Arrays & HUD Scanlines */
+@keyframes themeSwing {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes themeSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes themeScanline {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleX(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+}
+
+.theme-swing {
+  animation: themeSwing 3.4s ease-in-out infinite;
+}
+
+.theme-spin-slow {
+  animation: themeSpinSlow 28s linear infinite;
+}
+
+@keyframes themeSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.theme-spin-reverse {
+  animation: themeSpinReverse 20s linear infinite;
+}
+
+@keyframes themeAuraPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.theme-aura-pulse {
+  animation: themeAuraPulse 5s ease-in-out infinite;
+}
+
+.theme-scanline {
+  animation: themeScanline 2.8s ease-in-out infinite;
+}
+
+
+/* ============================================================================
+   ADAPTIVE MICROSOFT OFFICE 365 SUITE THEME ENGINE
+   Ensures Ribbon, Tabs, Formula Bar, Ruler, Status Bar & Controls stay crisp,
+   harmonious and high-contrast across ALL Light & Dark themes!
+   ============================================================================ */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .bg-\[\#F3F2F1\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .bg-\[\#E6E6E6\] {
+  background-color: var(--theme-bg) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .bg-\[\#FAF9F8\] {
+  background-color: var(--theme-sidebar) !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .bg-\[\#E8EEF7\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .bg-\[\#E8F3EC\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .bg-\[\#FCECE8\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .bg-\[\#FFF4CE\] {
+  background-color: color-mix(in srgb, var(--theme-accent) 22%, var(--theme-surface)) !important;
+  border-color: var(--theme-accent) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .text-\[\#252423\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .text-\[\#323130\] {
+  color: var(--theme-text) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .text-\[\#605E5C\] {
+  color: var(--theme-muted) !important;
+}
+
+/* Bright readable brand accents in Dark Themes */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .text-\[\#2B579A\] {
+  color: #93c5fd !important;
+}
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .text-\[\#217346\] {
+  color: #6ee7b7 !important;
+}
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .text-\[\#B7472A\] {
+  color: #fdba74 !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .border-\[\#D2D0CE\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .border-\[\#E1DFDD\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .border-\[\#C8C6C4\],
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .border-\[\#D4D4D4\] {
+  border-color: var(--theme-border) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root button:hover:not([class*="bg-[#2B579A]"]):not([class*="bg-[#217346]"]):not([class*="bg-[#B7472A]"]) {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root select,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root input[type="text"]:not(.office-paper-sheet input) {
+  background-color: var(--theme-surface-alt) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+/* Keep Word A4 Paper crisp, bright and legible like Microsoft Word Dark Mode (White Page) */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .office-paper-sheet {
+  color: #111827 !important;
+}
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .office-paper-sheet input,
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .office-paper-sheet [contenteditable] {
+  color: #111827 !important;
+  background-color: transparent !important;
+}
+
+/* Keep Excel grid cells high-contrast and easy on the eyes in Dark Themes */
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .office-excel-grid td input {
+  background-color: transparent !important;
+  color: var(--theme-text) !important;
+}
+html[data-theme]:not([data-theme="default"])[data-theme-mode="dark"] .office-suite-root .office-excel-grid td[style*="background-color"] input {
+  color: #111827 !important;
+}
+
+/* Red wavy underline for detected spelling errors in Office Word */
+.spell-err {
+  text-decoration: underline wavy #ef4444;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  background-color: rgba(239, 68, 68, 0.08);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.spell-err:hover {
+  background-color: rgba(239, 68, 68, 0.18);
+}

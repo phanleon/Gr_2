@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build outputs & release binaries
+dist/
+dist-electron/
+dist-release/
+release-client/
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+ios/App/build/
+
+# Local runtime data, databases, backups & uploads
+workspace.db
+workspace.db-shm
+workspace.db-wal
+*.db
+backups/
+uploads/
+discovery.json
+bin/
+
+# Reports, slides, Word/PDF documents (excluded per user request)
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.pdf
+BAO_CAO_*.md
+PROJECT_COMPREHENSIVE_REPORT.md
+ANTIGRAVITY_SPEC.md
+PROGRESS_NOTES.md
+
+# IDE & OS
+.vscode/
+.DS_Store
+*.log
+.env
+.env.local
