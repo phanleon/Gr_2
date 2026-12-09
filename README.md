@@ -2,8 +2,8 @@
 
 # 🛡️ Secure Remote Workspace
 
-**Không gian làm việc & Điều khiển từ xa bảo mật đa nền tảng**  
-*(Desktop Electron • Web • Android APK)*
+**Cross-Platform Secure Collaboration & Remote Control Suite**  
+*(Electron Desktop • Web • Android APK)*
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -17,96 +17,96 @@
 
 ---
 
-## 📌 Giới thiệu
+## 📌 Overview
 
-**Secure Remote Workspace** là hệ thống cộng tác và điều khiển thiết bị từ xa áp dụng kiến trúc mạng **Hybrid (Client–Server + Peer-to-Peer WebRTC)** kết hợp **Cloudflare Tunnel TLS 1.3** và bảo mật **Zero-Trust (JWT + 2FA TOTP + RBAC)**.
+**Secure Remote Workspace** is a multi-platform enterprise collaboration and remote control system built on a **Hybrid Network Architecture (Client–Server + Peer-to-Peer WebRTC)** with **Cloudflare Tunnel TLS 1.3** and **Zero-Trust Security (JWT + 2FA TOTP + RBAC)**.
 
-Hệ thống giải quyết trọn vẹn các bài toán cốt lõi của **Lập trình Mạng**:
-- Truyền hình ảnh/âm thanh độ trễ siêu thấp (**WebRTC UDP/SRTP**).
-- Vượt tường lửa NAT & mạng 4G CGNAT (**ICE/STUN/TURN + WSS Binary Media Relay**).
-- Giao tiếp song công toàn phần (**WebSocket Full-Duplex**) cho Chat, Kanban, Lịch, và **Zero-Trust SSH WebTerminal**.
-- Đưa máy chủ nội bộ ra Internet an toàn với chi phí `$0` không cần mở port router (**Cloudflare Outbound TLS 1.3 Tunnel**).
-
----
-
-## 🎬 Hoạt Ảnh Mô Tả Luồng Hoạt Động Các Chức Năng Nổi Bật
-
-### 1. Kiến trúc mạng Hybrid (Client–Server + P2P WebRTC + Cloudflare TLS 1.3)
-> Kết hợp **HTTPS/WSS (TCP)** cho dữ liệu toàn vẹn 100%, **WebRTC P2P (UDP)** cho độ trễ `< 40ms` và **Cloudflare Tunnel** tự động chuyển mạch 3 tầng (LAN → Cloudflare → Dự phòng).
-
-![Kiến trúc mạng Hybrid](docs/assets/anim_architecture.gif)
+Key Network Programming highlights:
+- Ultra-low-latency audio/video streaming (**WebRTC UDP / DTLS-SRTP**).
+- Seamless NAT & 4G CGNAT traversal (**ICE/STUN/TURN + WSS Binary Media Relay**).
+- Full-duplex real-time communication (**WebSocket / Socket.IO**) for Chat, Kanban, Calendar, and **Zero-Trust SSH WebTerminal**.
+- Zero-cost global reachability from a LAN host without static IP or router port-forwarding (**Cloudflare Outbound TLS 1.3 Tunnel**).
 
 ---
 
-### 2. Video Call 1-1 & Chuyển mạch thông minh `[ Wi-Fi | 4G ]` + Chạy nền Android
-> - **Nút `Wi-Fi` (Mặc định)**: Ưu tiên kết nối thẳng **WebRTC P2P (UDP)** (~35–60ms), hỗ trợ đổi Camera Trước/Sau nóng (`sender.replaceTrack()`), bố cục PiP / Chia đôi 50-50, và thu nhỏ thành **Bong bóng gọi nổi**.
-> - **Nút `4G`**: Khi gọi qua mạng 4G/5G CGNAT, bật ngay **WSS Binary Media Relay (PCM16 16kHz + JPEG 12 FPS `volatile`)** đi xuyên cổng `443` đảm bảo 100% có hình & tiếng cả 2 bên.
-> - **Chạy nền trên Android**: `OngoingCallForegroundService` (`microphone`) + `PARTIAL_WAKE_LOCK` + `WIFI_MODE_FULL_HIGH_PERF` giữ cuộc gọi sống khi thoát ứng dụng.
+## 🎬 Animated Feature Flows
 
-![Video Call Wi-Fi và 4G](docs/assets/anim_videocall_4g.gif)
+### 1. Hybrid Network Architecture (Client–Server + P2P WebRTC + Cloudflare TLS 1.3)
+> Combines **HTTPS/WSS (TCP)** for 100% reliable state sync, **WebRTC P2P (UDP)** for `< 40ms` media streaming, and **3-tier auto-failover** (LAN → Cloudflare Tunnel → Backup Tunnel).
+
+![Hybrid Network Architecture](docs/assets/anim_architecture.gif)
 
 ---
 
-### 3. UltraViewer Pro — Điều khiển thiết bị từ xa (`PC ↔ PC` & `Phone ↔ Phone`)
-> Chia sẻ màn hình thời gian thực qua **WebRTC UDP** và gửi thao tác chuột/phím/chạm ở tần số **60Hz** qua **UDP `RTCDataChannel`** (`ordered: false, maxRetransmits: 0`) kèm **ACK Backpressure** chống nghẽn mạng.
+### 2. 1-on-1 Video Call: `[ Wi-Fi | 4G ]` Switcher & Android Background Calls
+> - **`Wi-Fi` Mode (Default)**: Direct **WebRTC P2P (UDP)** (~35–60ms) with live Front/Back camera hot-swap (`sender.replaceTrack()`), PiP / 50-50 split view, and a draggable **Floating Call Bubble**.
+> - **`4G` Mode**: Instant **WSS Binary Media Relay (16kHz PCM16 + 12 FPS `volatile` JPEG)** over TCP/TLS port `443` — guarantees 100% live audio and video across strict 4G/5G CGNAT.
+> - **Android Background Call**: `OngoingCallForegroundService` (`microphone`) + `PARTIAL_WAKE_LOCK` + `WIFI_MODE_FULL_HIGH_PERF` keeps calls active even after exiting the app.
+
+![Video Call Wi-Fi and 4G](docs/assets/anim_videocall_4g.gif)
+
+---
+
+### 3. UltraViewer Pro — Remote Control (`PC ↔ PC` & `Phone ↔ Phone`)
+> Real-time screen sharing over **WebRTC UDP** with **60Hz** mouse, keyboard, and touch injection via **UDP `RTCDataChannel`** (`ordered: false, maxRetransmits: 0`) plus **ACK Backpressure** congestion control.
 
 ![UltraViewer Pro](docs/assets/anim_ultraviewer.gif)
 
 ---
 
-### 4. Hệ sinh thái Realtime: Socket.IO • Zero-Trust SSH • Face ID Edge AI • Office AI & 6 Ngôn ngữ
-> - **Socket.IO**: Định tuyến **Broadcast** (`io.emit`), **Multicast** (`io.to(roomId)`), **Unicast** (`io.to(socketId)`).
-> - **Zero-Trust SSH WebTerminal**: Dòng lệnh song công qua WSS không cần mở Port 22, tích hợp **Regex Command Firewall** & **Live Audit Logs**.
-> - **Face ID 68 điểm (Edge AI)**: Xử lý so khớp khuôn mặt ngay tại Client, chỉ gửi JSON `< 2 KB` (tiết kiệm `> 95%` băng thông).
-> - **Office AI & 6 Ngôn ngữ**: Soạn thảo Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`) trực tiếp + chuyển đổi tức thì **6 ngôn ngữ** (`🇻🇳 VI • 🇬🇧 EN • 🇩🇪 DE • 🇨🇳 ZH • 🇯🇵 JA • 🇰🇷 KO`) đồng bộ AI & giọng đọc TTS.
+### 4. Realtime Suite: Socket.IO • Zero-Trust SSH • Face ID Edge AI • Office AI & 6 Languages
+> - **Socket.IO Routing**: **Broadcast** (`io.emit`), **Multicast** (`io.to(roomId)`), and **Unicast** (`io.to(socketId)`).
+> - **Zero-Trust SSH WebTerminal**: Full-duplex remote shell over WSS with no open Port 22, **Regex Command Firewall**, and **Live Audit Logs**.
+> - **68-Point Face ID (Edge AI)**: Runs facial matching on-device and sends `< 2 KB` JSON payloads (saving `> 95%` bandwidth).
+> - **Office AI & 6 Languages**: Native `.docx` / `.xlsx` / `.pptx` editor + instant 6-language switcher (`🇻🇳 VI • 🇬🇧 EN • 🇩🇪 DE • 🇨🇳 ZH • 🇯🇵 JA • 🇰🇷 KO`) synced with AI & TTS.
 
-![Hệ sinh thái Realtime](docs/assets/anim_realtime_suite.gif)
-
----
-
-## 💻 Hướng Dẫn Cài Đặt Chi Tiết Trên 2 Hệ Điều Hành
-
-### Yêu cầu chung
-- **Node.js**: phiên bản `v20.x LTS` trở lên (khuyên dùng `v20` hoặc `v22`).
-- **Git**: để clone mã nguồn.
+![Realtime Suite](docs/assets/anim_realtime_suite.gif)
 
 ---
 
-### 🐧 1. Cài đặt trên Linux (Ubuntu / Debian / Arch)
+## 💻 Installation Guide (Linux & Windows)
 
-#### Bước 1: Cài đặt công cụ hệ thống & Node.js
+### Prerequisites
+- **Node.js**: `v20.x LTS` or higher.
+- **Git**: to clone the repository.
+
+---
+
+### 🐧 1. Linux (Ubuntu / Debian / Arch)
+
+#### Step 1: Install System Dependencies & Node.js
 ```bash
-# Trên Ubuntu / Debian
+# Ubuntu / Debian
 sudo apt update
 sudo apt install -y git curl build-essential python3 xdotool
 
-# Cài Node.js 20 LTS (qua NodeSource)
+# Install Node.js 20 LTS (via NodeSource)
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# Kiểm tra phiên bản
+# Verify versions
 node -v && npm -v
 ```
-> *Ghi chú: `xdotool` giúp hỗ trợ giả lập chuột/bàn phím cho chức năng UltraViewer trên Linux.*
+> *Note: `xdotool` enables remote mouse/keyboard input injection for UltraViewer on Linux.*
 
-#### Bước 2: Clone mã nguồn & Cài đặt thư viện
+#### Step 2: Clone & Install Packages
 ```bash
 git clone https://github.com/phanleon/Gr_2.git
 cd Gr_2
 npm install
 ```
 
-#### Bước 3: Chạy ứng dụng trên Linux
+#### Step 3: Run on Linux
 ```bash
-# Cách 1: Chạy chế độ phát triển (Vite + Backend Server + Electron)
+# Development mode (Vite + Backend Server + Electron)
 npm run dev
 
-# Cách 2: Build & chạy bản Production
+# Production build & start
 npm run build
 npm run start
 ```
 
-#### Bước 4: Đóng gói file cài đặt Linux (`.AppImage` / `.deb`)
+#### Step 4: Package Linux Installers (`.AppImage` / `.deb`)
 ```bash
 npm run build
 npx electron-builder --config electron-builder.client.json --linux
@@ -115,47 +115,47 @@ npx electron-builder --config electron-builder.server.json --linux
 
 ---
 
-### 🪟 2. Cài đặt trên Windows (Windows 10 / 11)
+### 🪟 2. Windows (Windows 10 / 11)
 
-#### Bước 1: Cài đặt phần mềm nền tảng
-1. Tải và cài đặt **Node.js 20 LTS** tại: https://nodejs.org/ *(khi cài nhớ tick chọn **"Automatically install the necessary tools"** nếu cần biên dịch `better-sqlite3`)*.
-2. Tải và cài đặt **Git for Windows** tại: https://git-scm.com/download/win.
-3. Mở **PowerShell** hoặc **Command Prompt (CMD)** và kiểm tra:
+#### Step 1: Install Prerequisites
+1. Download and install **Node.js 20 LTS** from https://nodejs.org/ *(check **"Automatically install the necessary tools"** if native compilation for `better-sqlite3` is needed)*.
+2. Download and install **Git for Windows** from https://git-scm.com/download/win.
+3. Open **PowerShell** or **CMD** and verify:
 ```powershell
 node -v
 npm -v
 git --version
 ```
 
-#### Bước 2: Clone mã nguồn & Cài đặt thư viện
+#### Step 2: Clone & Install Packages
 ```powershell
 git clone https://github.com/phanleon/Gr_2.git
 cd Gr_2
 npm install
 ```
 
-#### Bước 3: Chạy ứng dụng trên Windows
+#### Step 3: Run on Windows
 ```powershell
-# Cách 1: Chạy chế độ phát triển (Web + Server + Electron)
+# Development mode (Web + Server + Electron)
 npm run dev
 
-# Cách 2: Build & chạy bản Production
+# Production build & start
 npm run build
 npm run start
 ```
 
-#### Bước 4: Đóng gói file chạy Windows (`.exe` Portable / `.zip`)
+#### Step 4: Package Windows Executables (`.exe` Portable / `.zip`)
 ```powershell
 npm run build
 npx electron-builder --config electron-builder.client.json --win
 npx electron-builder --config electron-builder.server.json --win
 ```
-> File đóng gói xuất ra trong thư mục `dist-release/`.
+> Built packages are output to `dist-release/`.
 
 ---
 
-### 📱 (Tùy chọn) Build ứng dụng Android APK (Capacitor 6)
-Yêu cầu cài đặt **JDK 17** và **Android SDK**:
+### 📱 (Optional) Build Android APK (Capacitor 6)
+Requires **JDK 17** and **Android SDK**:
 ```bash
 npm run build
 npx cap sync android
@@ -164,19 +164,19 @@ cd android && ./gradlew assembleRelease
 
 ---
 
-## ⚙️ Cấu Hình Biến Môi Trường (`.env` — Tùy chọn)
+## ⚙️ Environment Variables (`.env` — Optional)
 
-Tạo file `.env` ở thư mục gốc dự án nếu muốn kích hoạt thêm Cloud AI hoặc máy chủ TURN riêng *(tuyệt đối không commit file `.env` lên Git)*:
+Create a `.env` file in the project root if you want custom Cloud AI keys or a dedicated TURN server *(never commit `.env` to Git)*:
 
 ```env
 PORT=8080
-JWT_SECRET=thay_bang_chuoi_bi_mat_cua_ban
+JWT_SECRET=replace_with_your_secret_key
 
-# Tùy chọn: Cloud AI (nếu không điền, hệ thống dùng bộ NLP/Pollinations mặc định)
+# Optional: Cloud AI (falls back to built-in NLP/Pollinations if omitted)
 GEMINI_API_KEY=
 GROQ_API_KEY=
 
-# Tùy chọn: Máy chủ TURN riêng (nếu không điền, hệ thống dùng WSS Media Relay 4G tích hợp sẵn)
+# Optional: Dedicated TURN server (built-in 4G WSS Media Relay works out of the box)
 TURN_URL=
 TURN_USERNAME=
 TURN_CREDENTIAL=
@@ -184,26 +184,26 @@ TURN_CREDENTIAL=
 
 ---
 
-## 📁 Cấu Trúc Thư Mục Mã Nguồn
+## 📁 Project Structure
 
 ```text
 Gr_2/
-├── src/                      # Frontend React 18 + TypeScript + Tailwind
-│   ├── components/           # Các module: VideoCallGrid, UltraViewer, Office, SSH, Kanban, Calendar...
+├── src/                      # React 18 + TypeScript + Tailwind frontend
+│   ├── components/           # VideoCallGrid, UltraViewer, Office, SSH, Kanban, Calendar...
 │   ├── context/              # AuthContext, SocketContext, ThemeContext, LanguageContext
-│   ├── i18n/                 # Hệ thống đa ngôn ngữ 6 thứ tiếng (VI, EN, DE, ZH, JA, KO)
+│   ├── i18n/                 # 6-language localization (VI, EN, DE, ZH, JA, KO)
 │   └── utils/                # wssMediaRelay, audioNoiseReducer, officeExporters, mochiVoiceEngine...
-├── server/                   # Backend Node.js + Express + Socket.IO + SQLite
-│   ├── controllers/          # REST API Controllers (Auth, Rooms, AI, Attendance, Tasks, 2FA...)
+├── server/                   # Node.js + Express + Socket.IO + SQLite backend
+│   ├── controllers/          # REST API controllers (Auth, Rooms, AI, Attendance, Tasks, 2FA...)
 │   ├── sockets/              # chatSocket, signalingSocket (WebRTC + WSS Relay), sshSocket
 │   └── db/                   # SQLite schema & queries
-├── electron/                 # Desktop Electron main process, preload, Cloudflare Tunnel Watchdog
-├── android/                  # Dự án Android Capacitor 6 (ForegroundService, MediaProjection...)
-└── docs/assets/              # Hoạt ảnh GIF minh họa luồng hoạt động hệ thống
+├── electron/                 # Electron main process, preload, Cloudflare Tunnel Watchdog
+├── android/                  # Capacitor 6 Android project (ForegroundService, MediaProjection...)
+└── docs/assets/              # Animated GIFs illustrating system architecture & workflows
 ```
 
 ---
 
-## 👥 Nhóm Thực Hiện
-- **Học viện Hàng không Việt Nam** — Khoa Công nghệ Thông tin — Môn **Lập Trình Mạng**
-- **Nhóm 02**: Phan Minh Nhựt • Trần Minh Khoa
+## 👥 Authors
+- **Vietnam Aviation Academy** — Faculty of Information Technology — **Network Programming**
+- **Group 02**: Phan Minh Nhut • Tran Minh Khoa
