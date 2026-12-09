@@ -22,7 +22,7 @@ uploads/
 discovery.json
 bin/
 
-# Reports, slides, Word/PDF documents (excluded per user request)
+# Reports, slides, Word/PDF documents & local test scripts (excluded per user request)
 *.docx
 *.doc
 *.pptx
@@ -32,6 +32,7 @@ BAO_CAO_*.md
 PROJECT_COMPREHENSIVE_REPORT.md
 ANTIGRAVITY_SPEC.md
 PROGRESS_NOTES.md
+test_*.ts
 
 # IDE & OS
 .vscode/
