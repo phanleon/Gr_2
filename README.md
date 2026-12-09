@@ -164,26 +164,6 @@ cd android && ./gradlew assembleRelease
 
 ---
 
-## ⚙️ Environment Variables (`.env` — Optional)
-
-Create a `.env` file in the project root if you want custom Cloud AI keys or a dedicated TURN server *(never commit `.env` to Git)*:
-
-```env
-PORT=8080
-JWT_SECRET=replace_with_your_secret_key
-
-# Optional: Cloud AI (falls back to built-in NLP/Pollinations if omitted)
-GEMINI_API_KEY=
-GROQ_API_KEY=
-
-# Optional: Dedicated TURN server (built-in 4G WSS Media Relay works out of the box)
-TURN_URL=
-TURN_USERNAME=
-TURN_CREDENTIAL=
-```
-
----
-
 ## 👥 Authors
 - **Vietnam Aviation Academy** — Faculty of Information Technology — **Network Programming**
 - **Group 02**: Phan Minh Nhut • Tran Minh Khoa
